@@ -1,0 +1,54 @@
+<template>
+  <lightning-card title="Quiz App">
+    <div class="slds-m-around_medium">
+
+      <!-- Score banner -->
+      <template if:true={isSubmitted}>
+        <div class={scoreClass}>
+          You have scored {correctAnswers} out of {myQuestions.length}
+        </div>
+      </template>
+
+      <!-- Progress -->
+      <lightning-progress-bar
+        value={progressPercent}
+        class="slds-m-vertical_small">
+      </lightning-progress-bar>
+
+      <!-- Questions -->
+      <template for:each={myQuestions} for:item="quiz">
+        <div key={quiz.id} class="slds-m-bottom_medium">
+          <lightning-radio-group
+            name={quiz.id}
+            label={quiz.question}
+            options={quiz.options}
+            value={quiz.value}          
+            type="radio"
+            onchange={changeHandler}>
+          </lightning-radio-group>
+
+          <!-- Per-question feedback (no function calls in template) -->
+          <template if:true={isSubmitted}>
+            <p class={quiz.feedbackClass}>{quiz.feedbackText}</p>
+          </template>
+        </div>
+      </template>
+
+      <!-- Actions -->
+      <lightning-button
+        variant="brand"
+        label="Submit"
+        class="slds-m-top_small slds-m-right_small"
+        disabled={allNotSelected}
+        onclick={submitHandler}>
+      </lightning-button>
+
+      <lightning-button
+        variant="neutral"
+        label="Reset"
+        class="slds-m-top_small"
+        onclick={resetHandler}>
+      </lightning-button>
+    </div>
+  </lightning-card>
+</template>
